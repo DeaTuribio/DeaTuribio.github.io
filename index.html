@@ -249,6 +249,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="feat" id="feat"></div>
     <div class="tabs" role="group" aria-label="Filtrar projetos" id="tabs"></div>
     <div class="grid" id="grid"></div>
+    <p style="margin-top:22px;font:400 13px var(--mono);color:var(--tx-3)">~/estudos — exercícios menores de prática: <span id="estudos"></span></p>
   </div>
 </section>
 
@@ -304,7 +305,12 @@ const DESTAQUES = [
   { lbl:"equipe · ABP 2DSM", nome:"EcoPulse", repo:"ecopulse-app", site:"https://ecopulse-app-smoky.vercel.app",
     desc:"SaaS de GreenOps que estima a pegada de carbono de aplicações de software. Projeto de 5 pessoas com Scrum.",
     itens:["minha parte: front-end em React + TypeScript","mapa de bolhas por região com MapLibre GL","página inicial do app e review de PRs","jogo da feira (EcoPulse Desafio) lendo a API em tempo real"] },
+  { lbl:"equipe · ABP 1DSM · back-end", nome:"ScrumFlow", repo:"scrum-flow-abp",
+    desc:"Portal de certificação em metodologias ágeis, com provas por módulo e certificado validável por hash. Projeto em equipe com Scrum.",
+    itens:["back-end em Node.js + Express","PostgreSQL como banco de dados","autenticação com JWT","provas por módulo e certificado com hash de validação"] },
 ];
+/* Exercícios menores: fora da vitrine principal, listados como estudos */
+const ESTUDOS = ["consulta-concursos-mega-sena","registro-mega-sena","login-cadastro-express"];
 const PROJETOS = [
   { repo:"ecopulse-desafio", cat:"equipe", desc:"Jogo de perguntas da feira: lê a API do EcoPulse em tempo real e desafia o visitante a achar as respostas no dashboard. Tem modo offline.", langs:["JavaScript","HTML","CSS"] },
   { repo:"scrum-flow-abp", cat:"equipe", desc:"ScrumFlow: portal de certificação em metodologias ágeis, com provas por módulo e certificado validável por hash.", langs:["JavaScript","HTML","CSS"], extra:"Node · Express · PostgreSQL · JWT" },
@@ -312,9 +318,6 @@ const PROJETOS = [
   { repo:"Injecao-de-dependencia_WEB", cat:"web", desc:"API REST de alunos, cursos e matrículas refatorada com injeção de dependência, sem framework.", langs:["TypeScript","PLpgSQL","Dockerfile"] },
   { repo:"cadastro-usuarios-postgres", cat:"web", desc:"CRUD de usuários: front-end estático + Express + PostgreSQL, com deploy em nuvem.", langs:["JavaScript","HTML","CSS"] },
   { repo:"consulta-cep-viacep", cat:"web", desc:"Busca de endereço por CEP com a API ViaCEP, validação e estados de carregamento e erro.", langs:["JavaScript","HTML","CSS"] },
-  { repo:"consulta-concursos-mega-sena", cat:"web", desc:"Consulta de concursos da Mega-Sena com Node.js e Express.", langs:["JavaScript","HTML"] },
-  { repo:"registro-mega-sena", cat:"web", desc:"Registro de números da Mega-Sena.", langs:["JavaScript","HTML"] },
-  { repo:"login-cadastro-express", cat:"web", desc:"Páginas de login, cadastro e 404 servidas com Express.", langs:["HTML","CSS","JavaScript"] },
   { repo:"video-prodes-ma-atlas", cat:"geo", desc:"Código do vídeo “O Prodes na Mata Atlântica”: 13 cenas desenhadas quadro a quadro e narração sincronizada.", langs:["Python","Shell"] },
   { repo:"video-prodes-ma-2025", cat:"geo", desc:"Código do vídeo do artigo Prodes MA 2025: cubo de dados, pipeline e mapa com os polígonos reais do Prodes 2025.", langs:["Python","Shell"] },
 ];
@@ -368,7 +371,7 @@ $("feat").innerHTML = DESTAQUES.map(d => `
   <article class="fcard">
     <div class="lbl">${esc(d.lbl)}</div><h3>${esc(d.nome)}</h3><p>${esc(d.desc)}</p>
     <ul>${d.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
-    <div class="links"><a href="${d.site}">ver online ↗</a><a href="${GH+d.repo}">código ↗</a></div>
+    <div class="links">${d.site?`<a href="${d.site}">ver online ↗</a>`:""}<a href="${GH+d.repo}">código ↗</a></div>
   </article>`).join("");
 
 function renderGrid(cat){
@@ -386,6 +389,7 @@ Object.entries(CATS).forEach(([k,v],i) => {
   $("tabs").appendChild(b);
 });
 renderGrid("todos");
+$("estudos").innerHTML = ESTUDOS.map(r=>`<a href="${GH+r}" style="color:var(--tx-2)">${r} ↗</a>`).join(" · ")+" — estão no GitHub, fora da vitrine principal.";
 
 const hash = s => { let h=5381; for (const c of s) h=((h<<5)+h+c.charCodeAt(0))>>>0; return h.toString(16).padStart(7,"0").slice(0,7); };
 $("log").innerHTML = LOG.map(c => `
@@ -417,7 +421,7 @@ const LINES = [
   ["cmd","cat stack.txt"],
   ["html",'<span class="k">front</span>  <span class="s">React · TypeScript</span>\n<span class="k">back</span>   <span class="s">Node · Express · PostgreSQL</span>\n<span class="k">geo</span>    <span class="s">Python · R/sits · PostGIS · GEE</span>'],
   ["cmd","ls ./destaques"],
-  ["html",'<span class="n">mata-atlantica-sp/</span>  <span class="n">ecopulse/</span>  <span class="n">scrumflow/</span>  <span class="r">videos/</span>'],
+  ["html",'<span class="n">desmatamento-sp-serie-historica/</span>  <span class="n">ecopulse-app/</span>  <span class="n">scrum-flow-abp/</span>  <span class="r">videos/</span>'],
 ];
 (function typeTerm(){
   const t = $("term"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
