@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea Turibio — Geoinformação e desenvolvimento</title>
+<meta name="description" content="Portfólio de Andrea Turibio: sensoriamento remoto, monitoramento do desmatamento por satélite e desenvolvimento de software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efe4; --paper-2:#ebe4d4; --ink:#22261f; --ink-2:#4b5145;
+  --moss:#4f6b3a; --moss-2:#dfe6cf; --terra:#b5532f; --terra-2:#f3dccf;
+  --ochre:#c08a2c; --line:#d6ccb6;
+  --serif:"Lora",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(244,239,228,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .brand{font:600 18px var(--serif);text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{text-decoration:none;font-size:15px;color:var(--ink-2)}
+nav ul a:hover{color:var(--terra)}
+
+/* hero */
+header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#contours{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .wrap{position:relative;padding:110px 24px 96px}
+.coord{font:400 13px var(--mono);color:var(--ink-2);letter-spacing:.04em}
+.hero h1{font:600 clamp(42px,7vw,76px)/1.04 var(--serif);margin:18px 0 22px;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--moss)}
+.hero p.lead{font-size:20px;max-width:58ch;color:var(--ink-2)}
+.hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{border-color:var(--terra);color:var(--terra)}
+.btn.solid:hover{background:var(--terra);color:var(--paper)}
+
+/* sections */
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font:600 38px/1.1 var(--serif)}
+.sec-head .num{font:400 13px var(--mono);color:var(--terra);display:block;margin-bottom:8px}
+.sec-head p{color:var(--ink-2);max-width:52ch}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:56px}
+.about p+p{margin-top:14px}
+.facts{border-left:2px solid var(--moss);padding-left:24px}
+.facts dt{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--moss);margin-top:18px}
+.facts dt:first-child{margin-top:0}
+.facts dd{margin-top:4px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.skills span{font:400 13px var(--mono);padding:5px 11px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2)}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:500 14px var(--sans);padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.card{background:#fbf8f1;border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(34,38,31,.35)}
+.card.feature{grid-column:span 2;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card.feature .meta,.card.feature p{color:#cfd3c6}
+.card.feature .tag{border-color:#5d6455;color:#e9e4d6}
+.card .meta{font:400 12px var(--mono);color:var(--ink-2);display:flex;justify-content:space-between;gap:12px;letter-spacing:.03em}
+.card .cat{color:var(--terra);text-transform:uppercase}
+.card.feature .cat{color:#e7a07f}
+.card h3{font:600 23px/1.2 var(--serif)}
+.card p{color:var(--ink-2);font-size:15.5px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:400 12px var(--mono);padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--ink-2)}
+.links{display:flex;gap:16px;margin-top:4px;font:500 14px var(--sans)}
+.links a{text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.links a:hover{color:var(--terra)}
+.card.feature .links a:hover{color:#e7a07f}
+.team{font:400 12px var(--mono);color:var(--moss)}
+.card.feature .team{color:#a9c58e}
+
+/* videos */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.vcard{display:flex;flex-direction:column;gap:12px}
+.vframe{position:relative;border-radius:10px;overflow:hidden;background:var(--ink);aspect-ratio:16/9;border:1px solid var(--ink)}
+.vframe.r45{aspect-ratio:4/5}
+.vframe video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.vframe .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#cfd3c6;font:400 13px var(--mono);text-align:center;padding:20px}
+.vframe .soon svg{opacity:.7}
+.vcard h3{font:600 20px/1.25 var(--serif)}
+.vcard p{color:var(--ink-2);font-size:15px}
+
+/* pubs */
+.pubs{list-style:none;display:grid;gap:18px}
+.pubs li{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.pubs .yr{font:500 15px var(--mono);color:var(--terra)}
+.pubs .t{font:500 18px/1.35 var(--serif)}
+.pubs .v{color:var(--ink-2);font-size:14.5px;margin-top:6px}
+.pubs a{font-size:14px}
+
+/* contact */
+.contact{text-align:center;padding:96px 0}
+.contact h2{font:600 44px/1.1 var(--serif);margin-bottom:14px}
+.contact p{color:var(--ink-2)}
+.contact .cta{justify-content:center;display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+footer{padding:28px 0;font:400 12px var(--mono);color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:760px){
+  nav ul{gap:16px} nav ul li.hide-sm{display:none}
+  .about{grid-template-columns:1fr;gap:36px}
+  .card.feature{grid-column:auto}
+  .pubs li{grid-template-columns:1fr;gap:6px}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Andrea Turibio</a>
+    <ul>
+      <li class="hide-sm"><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#videos">Vídeos</a></li>
+      <li class="hide-sm"><a href="#publicacoes">Publicações</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg id="contours" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="coord">23°18′S · 45°58′W — Jacareí, SP</div>
+    <h1>Mapas, satélites e <em>código</em>.</h1>
+    <p class="lead">Sou especialista em inteligência geográfica e trabalho com sensoriamento remoto no monitoramento do desmatamento por satélite (Prodes / BiomasBR, INPE). Hoje também curso Desenvolvimento de Software Multiplataforma na Fatec Jacareí e construo aplicações web que levam esses dados até as pessoas.</p>
+    <div class="cta">
+      <a class="btn solid" href="#projetos">Ver projetos</a>
+      <a class="btn" href="#videos">Assistir aos vídeos</a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="num">01</span><h2>Sobre</h2></div></div>
+    <div class="about">
+      <div>
+        <p>Interpreto imagens de satélite para classificar desmatamento e mudanças de uso e cobertura da terra, aplicando inteligência artificial para automatizar parte da classificação. Trabalhei no Projeto Biomas Brasil e hoje atuo no Prodes no INPE, com foco na Mata Atlântica.</p>
+        <p>Na programação, gosto de projetos que juntam dados geográficos e web: mapas interativos, APIs e bancos espaciais. Este site reúne o que está no meu GitHub, incluindo os trabalhos em equipe e os vídeos de divulgação científica que produzo.</p>
+        <div class="skills">
+          <span>Python</span><span>R · sits</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js · Express</span><span>PostgreSQL · PostGIS</span><span>Docker</span><span>Google Earth Engine</span><span>Brazil Data Cube</span><span>QGIS</span><span>ArcGIS</span><span>TerraAmazon</span><span>SAR</span><span>Git</span>
+        </div>
+      </div>
+      <dl class="facts">
+        <dt>Atuação</dt><dd>INPE — Prodes / BiomasBR (sensoriamento remoto)</dd>
+        <dt>Formação</dt><dd>Tecnóloga em Geoprocessamento (Fatec Jacareí) · Pós em Engenharia Ambiental (UNINTER)</dd>
+        <dt>Cursando</dt><dd>Desenvolvimento de Software Multiplataforma — Fatec Jacareí</dd>
+        <dt>Idiomas</dt><dd>Português (nativo) · Inglês (avançado) · Espanhol (básico)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">02</span><h2>Projetos</h2></div>
+      <div class="filters" role="group" aria-label="Filtrar projetos" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">03</span><h2>Vídeos</h2></div>
+      <p>Divulgação científica sobre o monitoramento da Mata Atlântica e vídeos de apresentação dos projetos, feitos com animação por código.</p>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<section id="publicacoes">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="num">04</span><h2>Publicações</h2></div></div>
+    <ul class="pubs">
+      <li><div class="yr">2024</div><div><div class="t">Historical and recent deforestation patterns in the Atlantic Forest from satellite monitoring system — PRODES</div><div class="v">Revista Brasileira de Cartografia, v. 76 · coautora</div><a href="https://doi.org/10.14393/rbcv76n0a-72589">doi.org/10.14393/rbcv76n0a-72589</a></div></li>
+      <li><div class="yr">2023</div><div><div class="t">Spatial deforestation distribution in the Atlantic Forest biome based on the Brazilian PRODES System</div><div class="v">Journal of Information and Data Management, p. 110–121 · 2ª autora</div><a href="http://urlib.net/ibi/8JMKD3MGPDW34P/4ADE2M8">urlib.net/ibi/8JMKD3MGPDW34P/4ADE2M8</a></div></li>
+      <li><div class="yr">2019</div><div><div class="t">Mapeamento das vias rurais do município de Jacareí — SP</div><div class="v">VI CIMATech · primeira autora</div></div></li>
+      <li><div class="yr">2019</div><div><div class="t">Estudo da implantação de estradas rurais não pavimentadas no município de Jacareí — SP</div><div class="v">VI CIMATech</div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <h2>Vamos conversar?</h2>
+    <p>Projetos com dados geográficos, mapas ou web: me encontre por aqui.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://www.linkedin.com/in/andrea-turibio-41507467">LinkedIn</a>
+      <a class="btn" href="https://github.com/DeaTuribio">GitHub</a>
+      <a class="btn" href="https://fatec-jacarei-dsm-portfolio.github.io/ra2581392613043/">Portfólio acadêmico (Fatec)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Andrea Turibio</span><span>Feito em HTML, CSS e JavaScript · publicado no GitHub Pages</span></div></footer>
+
+<script>
+const GH = "https://github.com/DeaTuribio/";
+
+/* ---- Projetos: para adicionar um, copie um bloco ---- */
+const PROJETOS = [
+  { nome:"Mata Atlântica paulista", repo:"desmatamento-sp-serie-historica", cat:"geo", ano:"2026", destaque:true,
+    desc:"Mapa web interativo do desmatamento da Mata Atlântica no estado de São Paulo de 2000 a 2025, com os dados do PRODES.",
+    tags:["PRODES","Mapa web","Docker"], site:"https://deaturibio.github.io/desmatamento-sp-serie-historica/" },
+  { nome:"EcoPulse", repo:"ecopulse-app", cat:"equipe", ano:"2026", equipe:"ABP 2DSM · equipe DEVassos",
+    desc:"Plataforma de GreenOps que estima o impacto ambiental de aplicações de software: mede, investiga e ajuda a reduzir a pegada de carbono.",
+    tags:["TypeScript","PostgreSQL","Docker"], site:"https://ecopulse-app-smoky.vercel.app" },
+  { nome:"EcoPulse Desafio", repo:"ecopulse-desafio", cat:"equipe", ano:"2026", equipe:"ABP 2DSM · equipe DEVassos",
+    desc:"Jogo de perguntas para o estande do EcoPulse: lê a API em tempo real e desafia o visitante a achar as respostas no dashboard. Tem modo offline.",
+    tags:["JavaScript","API","Jogo web"] },
+  { nome:"ScrumFlow", repo:"scrum-flow-abp", cat:"equipe", ano:"2026", equipe:"ABP 1DSM · equipe DEVassos",
+    desc:"Portal de certificação em metodologias ágeis, com avaliações por módulos progressivos e certificado digital validável por hash.",
+    tags:["Node.js","Express","PostgreSQL","JWT"] },
+  { nome:"Clima Tempo", repo:"Clima_Tempo", cat:"web", ano:"2026",
+    desc:"Previsão do tempo para cidades brasileiras com dados do CPTEC/INPE pela BrasilAPI.",
+    tags:["React","TypeScript","Vite","Docker"] },
+  { nome:"Injeção de Dependência na Prática", repo:"Injecao-de-dependencia_WEB", cat:"web", ano:"2026",
+    desc:"API REST de alunos, cursos e matrículas refatorada para receber as dependências de fora, sem framework.",
+    tags:["TypeScript","PostgreSQL","Docker"] },
+  { nome:"Cadastro de usuários", repo:"cadastro-usuarios-postgres", cat:"web", ano:"2026",
+    desc:"Cadastro, listagem e exclusão de usuários com front-end estático e backend Express conectado ao PostgreSQL, com deploy em nuvem.",
+    tags:["Node.js","Express","PostgreSQL"] },
+  { nome:"Consulta de CEP", repo:"consulta-cep-viacep", cat:"web", ano:"2026",
+    desc:"Busca de endereço a partir do CEP usando a API pública ViaCEP, com validação e estados de carregamento e erro.",
+    tags:["Node.js","Express","API"] },
+  { nome:"Concursos da Mega-Sena", repo:"consulta-concursos-mega-sena", cat:"web", ano:"2026",
+    desc:"Consulta de concursos da Mega-Sena com servidor Node.js e Express.",
+    tags:["Node.js","Express"] },
+  { nome:"Registro da Mega-Sena", repo:"registro-mega-sena", cat:"web", ano:"2026",
+    desc:"Registro de números da Mega-Sena.",
+    tags:["JavaScript"] },
+  { nome:"Login e cadastro", repo:"login-cadastro-express", cat:"web", ano:"2026",
+    desc:"Páginas de login, cadastro e erro 404 servidas com Express.",
+    tags:["HTML","CSS","Express"] },
+];
+
+/* ---- Vídeos: preencha "arquivo" com o caminho do .mp4 dentro de /videos ---- */
+const VIDEOS = [
+  { nome:"EcoPulse — vídeo de apresentação", formato:"", repo:"ecopulse-video",
+    arquivo:"https://raw.githubusercontent.com/DeaTuribio/ecopulse-video/main/mp4/EcoPulse-apresentacao-YouTube.mp4",
+    desc:"Vídeo de estande do EcoPulse (3min21s), feito com Remotion: React gerando vídeo, com as telas reais do produto e narração." },
+  { nome:"Prodes Mata Atlântica", formato:"r45", repo:"video-prodes-ma-atlas",
+    arquivo:"videos/prodes-ma-atlas.mp4",
+    desc:"Como a ciência e a tecnologia monitoram por satélite um dos biomas mais ameaçados do mundo: da série histórica à classificação semiautomática (3min33s)." },
+  { nome:"Séries temporais e IA no Prodes Mata Atlântica 2025", formato:"", repo:"video-prodes-ma-2025",
+    arquivo:"videos/prodes-ma-2025-artigo.mp4",
+    desc:"Apresentação animada do artigo sobre a semiautomatização do Prodes Mata Atlântica 2025, do qual sou coautora: cubo de dados, classificação e resultados (2min55s)." },
+];
+
+const CATS = { todos:"Todos", geo:"Geoprocessamento", equipe:"Projetos em equipe", web:"Web" };
+const el = (t, c, h) => { const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+function renderProjetos(cat){
+  const g = document.getElementById("grid"); g.innerHTML = "";
+  PROJETOS.filter(p => cat==="todos" || p.cat===cat).forEach(p => {
+    const c = el("article", "card" + (p.destaque && cat==="todos" ? " feature" : ""));
+    c.innerHTML = `
+      <div class="meta"><span class="cat">${CATS[p.cat]}</span><span>${esc(p.ano)}</span></div>
+      <h3>${esc(p.nome)}</h3>
+      ${p.equipe ? `<div class="team">${esc(p.equipe)}</div>` : ""}
+      <p>${esc(p.desc)}</p>
+      <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="links">${p.site?`<a href="${p.site}">Ver online</a>`:""}<a href="${GH+p.repo}">Código</a></div>`;
+    g.appendChild(c);
+  });
+}
+function renderFiltros(){
+  const f = document.getElementById("filters");
+  Object.entries(CATS).forEach(([k,v],i) => {
+    const b = el("button", null, v); b.setAttribute("aria-pressed", i===0);
+    b.onclick = () => { f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderProjetos(k); };
+    f.appendChild(b);
+  });
+}
+function renderVideos(){
+  const g = document.getElementById("vgrid");
+  const icon = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>`;
+  VIDEOS.forEach(v => {
+    const c = el("article","vcard");
+    const frame = v.arquivo
+      ? `<video controls preload="metadata" playsinline src="${v.arquivo}#t=1"></video>`
+      : `<div class="soon">${icon}<span>vídeo em breve</span></div>`;
+    c.innerHTML = `<div class="vframe ${v.formato}">${frame}</div><h3>${esc(v.nome)}</h3><p>${esc(v.desc)}</p>
+      ${v.repo?`<div class="links"><a href="${GH+v.repo}">Código do vídeo</a></div>`:""}`;
+    g.appendChild(c);
+  });
+}
+
+/* curvas de nível do topo */
+function contours(){
+  const svg = document.getElementById("contours");
+  const W = 1400, H = 640; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio","xMidYMid slice");
+  const peaks = [[1080,300,1],[1250,90,.7],[860,560,.55]];
+  let out = "";
+  for (let k=1;k<=16;k++){
+    peaks.forEach(([cx,cy,s],j) => {
+      const r = k*26*s; if (r<8) return;
+      let d=""; const n=90;
+      for (let i=0;i<=n;i++){
+        const a=i/n*Math.PI*2;
+        const w=1+.16*Math.sin(3*a+j+k*.35)+.09*Math.sin(5*a-k*.2+j*2);
+        const x=cx+Math.cos(a)*r*1.35*w, y=cy+Math.sin(a)*r*w;
+        d += (i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+      }
+      const major = k%4===0;
+      out += `<path d="${d}Z" fill="none" stroke="${major?'#b5532f':'#4f6b3a'}" stroke-opacity="${major?.45:.28}" stroke-width="${major?1.3:.8}"/>`;
+    });
+  }
+  svg.innerHTML = out;
+}
+
+renderFiltros(); renderProjetos("todos"); renderVideos(); contours();
+</script>
+</body>
+</html>
